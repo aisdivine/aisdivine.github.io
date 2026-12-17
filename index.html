@@ -83,6 +83,29 @@
   }
   .page[hidden] { display: none; }
 
+  /* ── home: plain text, 90s links ── */
+  #home:not([hidden]) {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column;
+    padding: 0 16px 24px; box-sizing: border-box;
+    background: #fff; color: #000;
+    font-family: "Courier New", Courier, monospace; font-size: 16px; line-height: 1.5;
+  }
+  #home .home-line {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    margin: 0; font: inherit; font-weight: normal; text-align: center;
+  }
+  #home .home-rule { white-space: nowrap; overflow: hidden; }
+  #home a { color: #0000ee; }
+  #home a:visited { color: #551a8b; }
+  #home a:hover { color: #0000ee; }
+  @media (prefers-color-scheme: dark) {
+    #home:not([hidden]) { background: #000; color: #ddd; }
+    #home .home-line { color: #ddd; }
+    #home a, #home a:hover { color: #6fa8ff; }
+    #home a:visited { color: #c39bff; }
+  }
+
   /* periodic table grid */
   .pt-legend {
     display: flex;
@@ -360,6 +383,47 @@
     ul[style*="color:#666"] { color: #888 !important; }
     h3[style*="color:#888"] { color: #666 !important; }
   }
+
+  /* ── plain theme: monospace, black on white, 90s links (overrides everything above) ── */
+  html body { background: #fff !important; color: #000 !important; font-size: 16px; line-height: 1.5; }
+  body, body *:not(svg):not(svg *) { font-family: "Courier New", Courier, monospace !important; }
+  main { max-width: 760px; padding: 40px 16px 80px; }
+  h1, h2, h3, h4 { color: inherit !important; font-weight: bold; letter-spacing: 0 !important; text-transform: none !important; }
+  h1 { font-size: 18px !important; } h2 { font-size: 16px !important; } h3, h4 { font-size: 16px !important; }
+  a, a:hover, .back a, .back a:hover { color: #0000ee !important; text-decoration: underline !important; }
+  a:visited { color: #551a8b !important; }
+  .back { font-size: 16px; }
+  .back a::before { content: ""; }
+  .role h3, .rolepath .when, .pt-date, .pt-expanded .pt-date-full, .pt-number { color: inherit !important; font-size: inherit !important; }
+  .pt-legend { display: none; }
+  .pt-grid { display: block; margin-bottom: 24px; }
+  .pt-card, .pt-card:hover, .pt-card.active { display: block; border: 0 !important; border-radius: 0; box-shadow: none !important; background: none !important; padding: 2px 0 !important; min-height: 0; }
+  .pt-card::before { content: "> "; }
+  .pt-symbol, .pt-number, .pt-preview, .pt-tag { display: none !important; }
+  .pt-title { display: inline; font-size: inherit !important; color: #0000ee !important; text-decoration: underline; }
+  .pt-card.active .pt-title { color: #551a8b !important; }
+  .pt-date { display: inline; margin: 0; }
+  .pt-date::before { content: " - "; }
+  .pt-expanded { border: 0 !important; border-top: 1px dashed currentColor !important; border-radius: 0; background: none !important; padding: 16px 0 !important; }
+  .pt-expanded .pt-close { color: #0000ee !important; }
+  [class*="cat-"] { border-left: 0 !important; }
+  table, th, td { border-color: currentColor !important; background: none !important; color: inherit !important; }
+  hr { border: 0; border-top: 1px dashed currentColor; }
+  blockquote { border-left: 0 !important; padding-left: 2ch !important; font-style: normal !important; color: inherit !important; }
+  [style*="color:"] { color: inherit !important; }
+  [style*="background"]:not(svg *) { background: none !important; }
+  #home .home-line { font-size: 16px !important; font-weight: normal !important; }
+  @media (max-width: 600px) {
+    .pt-date { display: block; padding-left: 2ch; }
+    .pt-date::before { content: ""; }
+    table { min-width: 0 !important; max-width: 100%; }
+    thead, tbody, tr { min-width: 500px; }
+  }
+  @media (prefers-color-scheme: dark) {
+    html body { background: #000 !important; color: #ddd !important; }
+    a, a:hover, .back a, .back a:hover, .pt-title, .pt-expanded .pt-close { color: #6fa8ff !important; }
+    a:visited, .pt-card.active .pt-title { color: #c39bff !important; }
+  }
 </style>
 </head>
 <body>
@@ -369,37 +433,13 @@
   <!-- HOME -->
   <section id="home" class="page">
 
-    <h1>Divine Keetle-Maloney</h1>
+    <h1 class="home-line">it was always interaction.</h1>
 
-    <p>
-      My background is in human-centered computing &mdash; think HCI, but more centered on the <em>human</em>.
-    </p>
-
-    <p>
-      I&rsquo;m a member of the technical staff at Thinking Machines.
-    </p>
-
-    <p>
-      My earlier roles were in engineering, research and ethics at Apple, Meta Reality Labs, Microsoft Research, and a few other places.
-    </p>
-
-    <p>
-      I earned my PhD in Human-Centered Computing from Clemson University; my dissertation centered on youth in social VR. My undergraduate work was in computer science and Spanish, at Sewanee.
-    </p>
-
-    <p>
-      I have broad interests and experience across human-computer interaction (obviously ai + human interactivity), evaluation of AI systems, and the policy questions that come with new computing platforms.
-    </p>
-
-    <ul class="links">
-      <li><a href="#journal">Thoughts on Intelligence</a></li>
-    </ul>
-
-    <ul class="links" style="margin-top:16px;">
-      <li><a href="cv/">CV</a></li>
-      <li><a href="https://scholar.google.com/citations?user=Dw1QA6sAAAAJ&amp;hl=en&amp;oi=ao">Google Scholar</a></li>
-      <li>Email: divinekmaloney [at] gmail [dot] com</li>
-    </ul>
+    <footer class="home-links">
+      <div class="home-rule">-----------------------------------------------------------------------------------------------------------</div>
+      [ <a href="#journal">writing</a> ] [ <a href="cv/">cv</a> ] [ <a href="https://scholar.google.com/citations?user=Dw1QA6sAAAAJ&amp;hl=en&amp;oi=ao">scholar</a> ]<br>
+      divinekmaloney [at] gmail [dot] com
+    </footer>
 
   </section>
 
@@ -1603,7 +1643,7 @@
 
       <!-- perception pyramid -->
       <div style="margin:28px auto 12px;max-width:380px;">
-        <svg viewBox="0 0 380 260" style="width:100%;" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif">
+        <svg viewBox="0 0 476 260" style="width:100%;" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif">
           <polygon points="190,8 140,60 240,60" fill="none" stroke="#ccc" stroke-width="1"/>
           <text x="190" y="45" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">Text (LLMs)</text>
           <text x="310" y="42" font-size="9" fill="#aaa">The Narrowest Band (2024 Era)</text>
@@ -1669,7 +1709,7 @@
 
       <!-- cumulative pyramid -->
       <div style="margin:20px auto 28px;max-width:380px;">
-        <svg viewBox="0 0 380 280" style="width:100%;" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif">
+        <svg viewBox="0 0 390 280" style="width:100%;" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif">
           <polygon points="80,196 50,256 330,256 300,196" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
           <text x="190" y="232" text-anchor="middle" font-size="11" font-weight="600" fill="#1a4480">Physiological / BCI</text>
 

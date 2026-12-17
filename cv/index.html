@@ -35,6 +35,23 @@
   a:hover { color: #b53a1d; }
   .back { font-size: 14px; margin-bottom: 40px; }
   .note { font-size: 14px; color: #888; font-style: italic; }
+
+  /* ── plain theme: monospace, black on white, 90s links ── */
+  html body { background: #fff; color: #000; font-family: "Courier New", Courier, monospace; font-size: 16px; line-height: 1.5; }
+  body * { font-family: inherit; }
+  main { max-width: 760px; padding: 40px 16px 80px; }
+  h1 { font-size: 18px; font-weight: bold; }
+  h2 { font-size: 16px; font-weight: bold; letter-spacing: 0; text-transform: none; color: inherit; border-bottom: 1px dashed currentColor; }
+  h3 { font-size: 16px; }
+  .tagline, .contact, .where, .when, .note { color: inherit; font-size: 16px; }
+  a, a:hover, .contact a { color: #0000ee; text-decoration: underline; }
+  a:visited { color: #551a8b; }
+  .back { font-size: 16px; }
+  @media (prefers-color-scheme: dark) {
+    html body { background: #000; color: #ddd; }
+    a, a:hover, .contact a { color: #6fa8ff; }
+    a:visited { color: #c39bff; }
+  }
 </style>
 </head>
 <body>
